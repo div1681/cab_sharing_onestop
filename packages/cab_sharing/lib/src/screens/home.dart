@@ -15,6 +15,9 @@ import '../widgets/ui/corner_case.dart';
 import '../widgets/ui/post_shimer.dart';
 import 'error_screen.dart';
 import 'post_search_page.dart';
+// import 'package:onestop_ui/constants/styles.dart';
+
+import 'package:onestop_ui/utils/colors.dart';
 
 final GlobalKey<ScaffoldMessengerState> cabSharingRootScaffoldMessengerKey =
     GlobalKey<ScaffoldMessengerState>();
@@ -79,11 +82,17 @@ class _CabSharingScreenState extends State<CabSharingScreen> {
                   !LoginStore.isGuest
                       ? FutureBuilder(
                         future: APIService().getMyPosts(LoginStore.userData),
-                        builder: (BuildContext context, AsyncSnapshot<List<PostModel>> snapshot) {
+                        builder: (
+                          BuildContext context,
+                          AsyncSnapshot<List<PostModel>> snapshot,
+                        ) {
                           if (snapshot.hasError == true) {
-                            return ErrorScreen(reloadCallback: () => setState(() {}));
+                            return ErrorScreen(
+                              reloadCallback: () => setState(() {}),
+                            );
                           }
-                          if (snapshot.connectionState == ConnectionState.waiting) {
+                          if (snapshot.connectionState ==
+                              ConnectionState.waiting) {
                             return const LoadingScreen();
                           }
                           if (snapshot.data == null || snapshot.data!.isEmpty) {
@@ -93,9 +102,18 @@ class _CabSharingScreenState extends State<CabSharingScreen> {
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Padding(
-                                padding: EdgeInsets.only(top: 18.0, left: 15.0, bottom: 10.0),
-                                child: Text("My Post", style: kTodayTextStyle),
+                              Padding(
+                                padding: EdgeInsets.only(
+                                  top: 18.0,
+                                  left: 15.0,
+                                  bottom: 10.0,
+                                ),
+                                child: Text(
+                                  "My Post",
+                                  style: kTodayTextStyle.copyWith(
+                                    
+                                  ),
+                                ),
                               ),
                               for (var post in snapshot.data!)
                                 PostWidget(
@@ -112,7 +130,8 @@ class _CabSharingScreenState extends State<CabSharingScreen> {
                     future: APIService().getAllPosts(LoginStore.userData),
                     builder: (
                       BuildContext context,
-                      AsyncSnapshot<List<Map<String, List<PostModel>>>> snapshot,
+                      AsyncSnapshot<List<Map<String, List<PostModel>>>>
+                      snapshot,
                     ) {
                       if (snapshot.hasError == true) {
                         return Container();
@@ -121,7 +140,9 @@ class _CabSharingScreenState extends State<CabSharingScreen> {
                         return const LoadingScreen();
                       }
                       if (snapshot.data == null) {
-                        return const CornerCase(message: 'Some error occured, please try again');
+                        return const CornerCase(
+                          message: 'Some error occured, please try again',
+                        );
                       }
 
                       if (snapshot.data!.isEmpty) {
@@ -133,8 +154,12 @@ class _CabSharingScreenState extends State<CabSharingScreen> {
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: snapshot.data!.length,
                         itemBuilder: (context, index) {
-                          String date = snapshot.data![index].keys.toList().first;
-                          return DateTile(posts: snapshot.data![index][date]!, date: date);
+                          String date =
+                              snapshot.data![index].keys.toList().first;
+                          return DateTile(
+                            posts: snapshot.data![index][date]!,
+                            date: date,
+                          );
                         },
                       );
                     },
@@ -154,16 +179,19 @@ class _CabSharingScreenState extends State<CabSharingScreen> {
                                   value: commonStore,
                                   child: ChangeNotifierProvider(
                                     create: (context) => DateController(),
-                                    child: const PostSearchPage(category: "post"),
+                                    child: const PostSearchPage(
+                                      category: "post",
+                                    ),
                                   ),
                                 ),
                           ),
                         );
                       },
-                      label: const Text(
+                      label:  Text(
                         "+",
                         style: TextStyle(
-                          color: Colors.black,
+                         // color: Colors.black,
+color: OColor.black,
                           fontSize: 40,
                           fontWeight: FontWeight.w300,
                         ),

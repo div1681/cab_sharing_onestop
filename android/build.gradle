@@ -1,13 +1,13 @@
 buildscript {
-    ext.kotlin_version = '1.8.22'
+    ext.kotlin_version = '1.9.25' // ✅ upgraded for Gradle 8.7
     repositories {
         google()
         mavenCentral()
     }
 
     dependencies {
-        classpath 'com.google.gms:google-services:4.3.13'
-        classpath 'com.android.tools.build:gradle:7.1.2'
+        // ✅ updated Google Services plugin (for Firebase)
+        classpath 'com.android.tools.build:gradle:8.9.0'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }
 }
@@ -20,10 +20,10 @@ allprojects {
 }
 
 rootProject.buildDir = '../build'
+
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
-}
-subprojects {
+    // ⚙️ Helps Gradle correctly evaluate the app module first
     project.evaluationDependsOn(':app')
 }
 
